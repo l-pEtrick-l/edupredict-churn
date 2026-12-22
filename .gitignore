@@ -1,0 +1,19 @@
+# Ambiente
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Artefatos gerados por `python -m src.train` (recriados automaticamente pelo app)
+models/*.joblib
+reports/*.csv
+
+# Streamlit / IDE / SO
+.streamlit/secrets.toml
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

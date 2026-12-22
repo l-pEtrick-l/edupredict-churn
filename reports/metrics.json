@@ -1,0 +1,328 @@
+{
+  "generated_at": "2026-12-22T12:17:31",
+  "versions": {
+    "scikit-learn": "1.10.0",
+    "shap": "0.54.1",
+    "pandas": "3.1.2"
+  },
+  "dataset": {
+    "rows": 1000,
+    "train_rows": 750,
+    "test_rows": 250,
+    "train_positives": 97,
+    "test_positives": 32,
+    "prevalence": 0.129,
+    "reference_dates": [
+      "2026-10-31"
+    ],
+    "features": [
+      "meses_matriculado",
+      "frequencia_pct",
+      "media_notas",
+      "variacao_notas",
+      "mensalidade_bruta",
+      "bolsa_pct",
+      "mensalidade_liquida",
+      "pagamentos_atrasados_6m",
+      "acessos_plataforma_30d",
+      "satisfacao_1a5",
+      "curso"
+    ]
+  },
+  "selected_model": "logreg",
+  "selection_rule": "maior PR-AUC médio na validação cruzada estratificada (5 folds) do treino",
+  "threshold_rule": "limiar que maximiza o F1 nas predições out-of-fold do treino",
+  "models": {
+    "dummy": {
+      "label": "Dummy (baseline)",
+      "threshold": 0.12833333333333333,
+      "cv": {
+        "roc_auc_mean": 0.5,
+        "roc_auc_std": 0.0,
+        "pr_auc_mean": 0.12933333333333333,
+        "pr_auc_std": 0.003265986323710898
+      },
+      "oof_train": {
+        "precision": 0.12933333333333333,
+        "recall": 1.0,
+        "f1": 0.22904368358913813,
+        "roc_auc": 0.4928955968488025,
+        "pr_auc": 0.127766323024055,
+        "brier": 0.11261222222222224,
+        "tp": 97,
+        "fp": 653,
+        "fn": 0,
+        "tn": 0
+      },
+      "test": {
+        "precision": 0.128,
+        "recall": 1.0,
+        "f1": 0.22695035460992907,
+        "roc_auc": 0.5,
+        "pr_auc": 0.128,
+        "brier": 0.11161777777777776,
+        "tp": 32,
+        "fp": 218,
+        "fn": 0,
+        "tn": 0
+      },
+      "test_ci95": {
+        "precision": [
+          0.088,
+          0.168
+        ],
+        "recall": [
+          1.0,
+          1.0
+        ],
+        "f1": [
+          0.16176470588235292,
+          0.28767123287671237
+        ],
+        "roc_auc": [
+          0.5,
+          0.5
+        ],
+        "pr_auc": [
+          0.088,
+          0.168
+        ]
+      }
+    },
+    "logreg": {
+      "label": "Regressão Logística",
+      "threshold": 0.24315909894899299,
+      "cv": {
+        "roc_auc_mean": 0.7867678709398277,
+        "roc_auc_std": 0.046780522325873375,
+        "pr_auc_mean": 0.4732365925510879,
+        "pr_auc_std": 0.13360920414035027
+      },
+      "oof_train": {
+        "precision": 0.45132743362831856,
+        "recall": 0.5257731958762887,
+        "f1": 0.48571428571428577,
+        "roc_auc": 0.7870099935270994,
+        "pr_auc": 0.4624918233458579,
+        "brier": 0.09039700366997076,
+        "tp": 51,
+        "fp": 62,
+        "fn": 46,
+        "tn": 591
+      },
+      "test": {
+        "precision": 0.40625,
+        "recall": 0.40625,
+        "f1": 0.40625,
+        "roc_auc": 0.7796731651376148,
+        "pr_auc": 0.387433159326698,
+        "brier": 0.09570430698214165,
+        "tp": 13,
+        "fp": 19,
+        "fn": 19,
+        "tn": 199
+      },
+      "test_ci95": {
+        "precision": [
+          0.23333333333333334,
+          0.5769736842105262
+        ],
+        "recall": [
+          0.23076923076923078,
+          0.5676640926640926
+        ],
+        "f1": [
+          0.24137931034482757,
+          0.5428659611992945
+        ],
+        "roc_auc": [
+          0.6879295115986789,
+          0.8613855990095475
+        ],
+        "pr_auc": [
+          0.24576619563415839,
+          0.5733465695861176
+        ]
+      }
+    },
+    "rf": {
+      "label": "Random Forest",
+      "threshold": 0.30261911291323057,
+      "cv": {
+        "roc_auc_mean": 0.7908982291312545,
+        "roc_auc_std": 0.035227902915468436,
+        "pr_auc_mean": 0.4414105243066855,
+        "pr_auc_std": 0.10925237759328285
+      },
+      "oof_train": {
+        "precision": 0.4939759036144578,
+        "recall": 0.422680412371134,
+        "f1": 0.45555555555555555,
+        "roc_auc": 0.7866784547133767,
+        "pr_auc": 0.4002663750431891,
+        "brier": 0.09454631751145266,
+        "tp": 41,
+        "fp": 42,
+        "fn": 56,
+        "tn": 611
+      },
+      "test": {
+        "precision": 0.48,
+        "recall": 0.375,
+        "f1": 0.42105263157894735,
+        "roc_auc": 0.7687786697247705,
+        "pr_auc": 0.43281396727882326,
+        "brier": 0.09372798440365633,
+        "tp": 12,
+        "fp": 13,
+        "fn": 20,
+        "tn": 205
+      },
+      "test_ci95": {
+        "precision": [
+          0.2727272727272727,
+          0.6666666666666666
+        ],
+        "recall": [
+          0.21212121212121213,
+          0.5501388888888888
+        ],
+        "f1": [
+          0.24990384615384612,
+          0.5762711864406779
+        ],
+        "roc_auc": [
+          0.6588914896009966,
+          0.8674524529554585
+        ],
+        "pr_auc": [
+          0.2729224511687429,
+          0.6093088956903542
+        ]
+      }
+    }
+  },
+  "financial_observed": {
+    "alunos": 1000,
+    "evadidos": 129,
+    "taxa_churn": 0.129,
+    "receita_mensal_liquida": 732850.0,
+    "receita_mensal_evadidos": 93700.0,
+    "pct_receita_evadidos": 0.1278569966568875,
+    "ticket_medio_evadidos": 726.3565891472869,
+    "ticket_medio_ativos": 733.8117106773823,
+    "evadidos_bolsa_100": 5
+  },
+  "univariate_tests": [
+    {
+      "variavel": "frequencia_pct",
+      "tipo": "numérica",
+      "mediana_churn": 71.5,
+      "mediana_ativos": 86.4,
+      "correlacao": -0.3388421047916603,
+      "teste": "Mann-Whitney",
+      "p_valor": 2.103639213936952e-20,
+      "significativo_5pct": true
+    },
+    {
+      "variavel": "acessos_plataforma_30d",
+      "tipo": "numérica",
+      "mediana_churn": 17.0,
+      "mediana_ativos": 23.0,
+      "correlacao": -0.2770195529024625,
+      "teste": "Mann-Whitney",
+      "p_valor": 2.4443730458571108e-17,
+      "significativo_5pct": true
+    },
+    {
+      "variavel": "pagamentos_atrasados_6m",
+      "tipo": "numérica",
+      "mediana_churn": 1.0,
+      "mediana_ativos": 0.0,
+      "correlacao": 0.30635424477213136,
+      "teste": "Mann-Whitney",
+      "p_valor": 1.948612672304621e-15,
+      "significativo_5pct": true
+    },
+    {
+      "variavel": "satisfacao_1a5",
+      "tipo": "numérica",
+      "mediana_churn": 3.0,
+      "mediana_ativos": 4.0,
+      "correlacao": -0.27051361018552683,
+      "teste": "Mann-Whitney",
+      "p_valor": 4.266408487747794e-15,
+      "significativo_5pct": true
+    },
+    {
+      "variavel": "media_notas",
+      "tipo": "numérica",
+      "mediana_churn": 6.59,
+      "mediana_ativos": 7.51,
+      "correlacao": -0.25920210694452095,
+      "teste": "Mann-Whitney",
+      "p_valor": 1.0081750856763757e-14,
+      "significativo_5pct": true
+    },
+    {
+      "variavel": "variacao_notas",
+      "tipo": "numérica",
+      "mediana_churn": -0.4,
+      "mediana_ativos": 0.04,
+      "correlacao": -0.1803930702692483,
+      "teste": "Mann-Whitney",
+      "p_valor": 2.7260897657182703e-08,
+      "significativo_5pct": true
+    },
+    {
+      "variavel": "mensalidade_bruta",
+      "tipo": "numérica",
+      "mediana_churn": 950.0,
+      "mediana_ativos": 950.0,
+      "correlacao": -0.03483784666412284,
+      "teste": "Mann-Whitney",
+      "p_valor": 0.29162610581318504,
+      "significativo_5pct": false
+    },
+    {
+      "variavel": "meses_matriculado",
+      "tipo": "numérica",
+      "mediana_churn": 24.0,
+      "mediana_ativos": 25.0,
+      "correlacao": -0.024685233256636675,
+      "teste": "Mann-Whitney",
+      "p_valor": 0.4158170162721644,
+      "significativo_5pct": false
+    },
+    {
+      "variavel": "curso",
+      "tipo": "categórica",
+      "mediana_churn": null,
+      "mediana_ativos": null,
+      "correlacao": null,
+      "teste": "Qui-quadrado",
+      "p_valor": 0.5409023198198786,
+      "significativo_5pct": false
+    },
+    {
+      "variavel": "mensalidade_liquida",
+      "tipo": "numérica",
+      "mediana_churn": 712.5,
+      "mediana_ativos": 712.5,
+      "correlacao": -0.007452634533185385,
+      "teste": "Mann-Whitney",
+      "p_valor": 0.6630514358065294,
+      "significativo_5pct": false
+    },
+    {
+      "variavel": "bolsa_pct",
+      "tipo": "numérica",
+      "mediana_churn": 0.0,
+      "mediana_ativos": 0.0,
+      "correlacao": -0.0059543524238521465,
+      "teste": "Mann-Whitney",
+      "p_valor": 0.7190548579582146,
+      "significativo_5pct": false
+    }
+  ]
+}
